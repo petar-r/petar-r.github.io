@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <link rel="stylesheet" href="{{ get_url(path="style.css") }}">
+  {% block extra_head %}{% endblock extra_head %}
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="nav-brand" href="/">_petarr</a>
+      <ul class="nav-links">
+        <li><a href="{{ get_url(path="@/about.md") }}">about</a></li>
+        <li><a href="{{ get_url(path="@/cv.md") }}">cv</a></li>
+        <li><a href="{{ get_url(path="@/contact.md") }}">contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock content %}
+  </main>
+  <footer>
+    <p>© 1987</p>
+  </footer>
+</body>
+</html>
